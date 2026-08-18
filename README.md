@@ -34,16 +34,20 @@ Clone this repository and point your Agent Plugins client at the directory. Per 
 git clone https://github.com/herferjos/spawn-agent.git
 ```
 
-### As a Claude Code skill
+### As a Claude Code or opencode skill
 
-Claude Code does not yet load Agent Plugins natively, so install the skill manually:
+Neither Claude Code nor opencode load Agent Plugins natively yet; both instead expect a plain `<hostdir>/skills/<name>/SKILL.md` tree (`.claude/skills/...` or `.opencode/skills/...`). `install.mjs` wires that up for you:
 
 ```bash
 git clone https://github.com/herferjos/spawn-agent.git
-ln -s "$(pwd)/spawn-agent/skills/spawn-agent" /path/to/your/project/.claude/skills/spawn-agent
+cd spawn-agent
+node install.mjs --target /path/to/your/project        # auto-detects .claude / .opencode
+node install.mjs --target /path/to/your/project --all   # or force both explicitly
 ```
 
-A plain copy instead of a symlink works too.
+Pass `--claude` or `--opencode` to target just one, `--copy` to copy the skill files instead of symlinking (for platforms without symlink support), and `--force` to overwrite an existing install. Run `node install.mjs --help` for the full option list.
+
+Doing it by hand works too: symlink (or copy) `skills/spawn-agent` into `.claude/skills/spawn-agent` and/or `.opencode/skills/spawn-agent` under your project.
 
 ## Usage
 
