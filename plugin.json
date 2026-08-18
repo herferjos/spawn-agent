@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "spawn-agent",
+  "version": "0.1.0",
+  "description": "Launch and drive background coding-agent sessions (Claude Code, Codex, or OpenCode) as subprocesses, with real non-interactive approval/permission handling, for orchestration, CI, or long-running delegated tasks.",
+  "license": "MIT",
+  "repository": "https://github.com/herferjos/spawn-agent",
+  "homepage": "https://github.com/herferjos/spawn-agent",
+  "author": {
+    "name": "herferjos"
+  }
+}
